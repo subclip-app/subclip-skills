@@ -64,7 +64,13 @@ Score higher:
 
 Score lower or skip: long NPC or cutscene dialogue while the streamer is silent, menu, loading, inventory and settings talk, low-energy explanation, waiting in queues. Scripted, formal, story-driven lines are usually the game; loud, casual, slang-heavy lines aimed at chat are the streamer. A clip that is mostly game dialogue stays under 50; 85+ needs a big reaction or a clutch or fail with a clear payoff. References: IShowSpeed GTA 6 stream clips, Kai Cenat stream clips. For podcasts the classic references are Alex Hormozi and MrBeast podcast clips: a sharp claim or story with a payoff.
 
+Finding stream moments (NeonClipping method): shortlist about twice the requested count from cheap signals (reaction words such as "oh my god", "no no no", "run", "I'm dead", "they killed me", caption tags such as `[screaming]` or `[laughter]`, words in capitals, loudness jumps), judge each with about 15 s of context on both sides, then compare them with each other and drop overlaps and repeats of the same beat.
+
+Snap the edges (all clips, especially streams), using word timing: when the first word comes more than 2.5 s after the planned start, start 0.4 s before it. End on a finished sentence: after `.`, `?` or `!`, or after a word that is not a connector ("and", "so", "but", "the", "because", "matlab", "ki", "aur") followed by a pause of about 0.5 s. Extend to the next sentence end up to 8 s later (inside the maximum length), or pull back to the previous one when that keeps at least 70% of the clip. Never end on a connector. Leave a short breath after the last word, stopping before the next word. The free web tool does this automatically after the AI picks.
+
 For streams the reason and title name the actual moment like a fan's clip title ("Speed screams when the cops flip his car mid-chase"), never a generic "engaging moment".
+
+The stream hook is the opening heading: 4 to 9 words, one key word in CAPITALS, `?!` at the end when it fits, a concrete noun that is really in the clip instead of "they", "this" or "it", never invented events, numbers or people, no bland lines ("Watch this", "You won't believe this", "Epic moment"). Same language as the clip. Back it with a short quote from the clip; if you cannot, use the strongest real sentence cut to 9 words. It is drawn in the Box look described in [stream-styles.md](stream-styles.md).
 
 The hook is creator-facing copy, not invented clickbait. Preserve the transcript's language, register, vocabulary, and vibe. Keep it under 12 words and normally under 90 characters, avoid em dashes/double hyphens, and reject generic openers such as “In this video” or “Let me show you.” The title is the editorial label reported to the creator, not a second mandatory on-screen headline.
 
@@ -114,7 +120,7 @@ Use for a screen recording that contains or accompanies a presenter.
 
 ### `stream`
 
-Use for a gameplay stream or screen recording with a face cam overlay inside the frame. Two copies of the same source range: a gameplay panel (audible) and a face cam panel (muted), as Face Top, Face Bottom or Face Bubble. Exact geometry, region choice and tool calls are in [stream-styles.md](stream-styles.md).
+Use for a gameplay stream or screen recording with a face cam overlay inside the frame. Two copies of the same source range: a gameplay panel (audible) and a face cam panel (muted), as Face Top, Face Bottom, Face Bubble or Face Corner, with a face size (default 32%), an opening heading in the Box look, and Blurred fill for a clip without a face cam. Exact geometry, region choice and tool calls are in [stream-styles.md](stream-styles.md).
 
 - The face cam position can differ per clip and can move within one clip. Detect the face region per clip by sampling frames inside that clip's own range (`detect_faces` with the clip's `from`/`to` and `everySeconds` 2 to 3, plus frames to see the overlay edges). Never reuse one region for the whole source.
 - When the cam moves mid-clip, split at the frame where it moves and give each part its own face region; when the cam disappears, use a single gameplay panel for that part.
