@@ -1,6 +1,6 @@
 # Clip styles
 
-The four named clip styles creators pick on subclip.app (free AI Clipping tool, "Pick your clip style") and in the AI Video Clipping setup, each in 9:16 Vertical and 1:1 Square. When a creator names one, build exactly this look. Every screenshot is the same 10 second Alex Hormozi moment. Open the screenshot for the style and canvas before you build, then compare your frame with `view_frame`.
+The four named clip styles creators pick on subclip.app (free AI Clipping tool, "Pick your clip style") and in the AI Video Clipping setup, each in 9:16 Vertical and 1:1 Square. The three streaming styles (Stream: Face Top, Face Bottom, Face Bubble, 9:16 only, for a face cam inside gameplay or a screen recording) are in [stream-styles.md](stream-styles.md). On the web tool every clip can switch template, caption style, captions and hook text on its own, so one batch can mix styles. When a creator names one, build exactly this look. Every screenshot is the same 10 second Alex Hormozi moment. Open the screenshot for the style and canvas before you build, then compare your frame with `view_frame`.
 
 | Style | Layout mode | CTA | Best for |
 | --- | --- | --- | --- |

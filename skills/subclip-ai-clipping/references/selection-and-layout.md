@@ -49,6 +49,23 @@ Calibrate scores:
 - 50–69: usable but missing one important strength.
 - Below 50: normally omit.
 
+### Gaming and live streams
+
+Treat the source as a stream when a stream style was chosen, or when the title and transcript show it: game names (GTA, Minecraft, Fortnite, Valorant), "chat", subs, donations, gifted subs, raids, and a lot of "bro", "no way", "let's go". A stream transcript mixes the streamer's voice with game audio (NPCs, cutscenes, menus) and chat read aloud, so the generic "complete thought" signals pick the wrong moments (for example an NPC explaining a car tracker in a GTA 6 stream).
+
+Score higher:
+
+- Streamer reactions: screaming, laughing fits, rage, shock, disbelief.
+- Clutch plays and spectacular fails, with the setup a few seconds before.
+- Funny interactions with chat, donations, friends on call or people in the game.
+- Unexpected events: glitches, jump scares, an NPC doing something wild, a plan going wrong.
+- Memorable one-liners and rants; energy spikes (short loud lines, repeated words, many exclamations in a row).
+- 20 to 60 seconds is the sweet spot; start just before the spike and end right after the reaction lands.
+
+Score lower or skip: long NPC or cutscene dialogue while the streamer is silent, menu, loading, inventory and settings talk, low-energy explanation, waiting in queues. Scripted, formal, story-driven lines are usually the game; loud, casual, slang-heavy lines aimed at chat are the streamer. A clip that is mostly game dialogue stays under 50; 85+ needs a big reaction or a clutch or fail with a clear payoff. References: IShowSpeed GTA 6 stream clips, Kai Cenat stream clips. For podcasts the classic references are Alex Hormozi and MrBeast podcast clips: a sharp claim or story with a payoff.
+
+For streams the reason and title name the actual moment like a fan's clip title ("Speed screams when the cops flip his car mid-chase"), never a generic "engaging moment".
+
 The hook is creator-facing copy, not invented clickbait. Preserve the transcript's language, register, vocabulary, and vibe. Keep it under 12 words and normally under 90 characters, avoid em dashes/double hyphens, and reject generic openers such as “In this video” or “Let me show you.” The title is the editorial label reported to the creator, not a second mandatory on-screen headline.
 
 ## Completion report
@@ -94,6 +111,13 @@ Use for a screen recording that contains or accompanies a presenter.
 - Give the presenter roughly the lower 28–38%, centered, with a stable `cover` crop on the face. The content copy is audible; the presenter duplicate is muted when both came from the same source.
 - If separate screen and presenter items exist, synchronize exact in/out points before arranging them. If the presenter is baked into the screen recording, duplicate the same source range and use source crops to isolate the two regions.
 - Use normalized editable containers rather than scale-only transforms. A useful starting geometry on a 9:16 canvas is screen `x=0.04`, `y=0.04`, `width=0.92`, `height=1.12`; presenter `x=0.10`, `y=1.18`, `width=0.80`, `height=0.55`. Treat these as starting points and correct them from rendered pixels.
+
+### `stream`
+
+Use for a gameplay stream or screen recording with a face cam overlay inside the frame. Two copies of the same source range: a gameplay panel (audible) and a face cam panel (muted), as Face Top, Face Bottom or Face Bubble. Exact geometry, region choice and tool calls are in [stream-styles.md](stream-styles.md).
+
+- The face cam position can differ per clip and can move within one clip. Detect the face region per clip by sampling frames inside that clip's own range (`detect_faces` with the clip's `from`/`to` and `everySeconds` 2 to 3, plus frames to see the overlay edges). Never reuse one region for the whole source.
+- When the cam moves mid-clip, split at the frame where it moves and give each part its own face region; when the cam disappears, use a single gameplay panel for that part.
 
 ### `fit_canvas`
 
