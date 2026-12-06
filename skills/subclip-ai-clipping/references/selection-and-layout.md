@@ -67,6 +67,8 @@ Do not describe all candidates with one generic sentence. Titles, durations, sco
 
 Follow an explicit creator choice. Otherwise inspect representative source frames and choose the least destructive mode that keeps the subject or information readable.
 
+The named clip styles (Aura Fill, Podcast Face Tracking, Customised, Scale to Fit) map onto these modes with exact geometry and screenshots in [clip-styles.md](clip-styles.md).
+
 ### `fill_face`
 
 Use for a single talking head or a podcast shot dominated by one speaker.
