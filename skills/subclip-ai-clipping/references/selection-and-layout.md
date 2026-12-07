@@ -70,7 +70,7 @@ Snap the edges (all clips, especially streams), using word timing: when the firs
 
 For streams the reason and title name the actual moment like a fan's clip title ("Speed screams when the cops flip his car mid-chase"), never a generic "engaging moment".
 
-The stream hook is the opening heading: 4 to 9 words, one key word in CAPITALS, `?!` at the end when it fits, a concrete noun that is really in the clip instead of "they", "this" or "it", never invented events, numbers or people, no bland lines ("Watch this", "You won't believe this", "Epic moment"). Same language as the clip. Back it with a short quote from the clip; if you cannot, use the strongest real sentence cut to 9 words. It is drawn in the Box look described in [stream-styles.md](stream-styles.md).
+The stream hook is the opening heading: 4 to 9 words, one key word in CAPITALS, a plain ending (never `?!`, `!?`, `!!` or stacked punctuation; a single `?` only for a real question), a concrete noun that is really in the clip instead of "they", "this" or "it", never invented events, numbers or people, no bland lines ("Watch this", "You won't believe this", "Epic moment"). Same language as the clip. Back it with a short quote from the clip; if you cannot, use the strongest real sentence cut to 9 words. It is drawn in the Box look described in [stream-styles.md](stream-styles.md).
 
 The hook is creator-facing copy, not invented clickbait. Preserve the transcript's language, register, vocabulary, and vibe. Keep it under 12 words and normally under 90 characters, avoid em dashes/double hyphens, and reject generic openers such as “In this video” or “Let me show you.” The title is the editorial label reported to the creator, not a second mandatory on-screen headline.
 
