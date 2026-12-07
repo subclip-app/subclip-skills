@@ -100,6 +100,8 @@ Use for a single talking head or a podcast shot dominated by one speaker.
 - Use `set_media_source_focus` to keep eyes around the upper third and the face away from crop-prone edges.
 - Choose one stable focus per shot. If the subject genuinely changes position, split on a natural shot/sentence boundary and reframe the new segment; do not animate a restless crop.
 - Inspect at least the first frame, last frame, each transcript sentence or visible shot boundary, and every 3–5 seconds in between. A materially different speaker, person position, object of interest, or camera composition is a new stable layout segment.
+- **Face no-caption zone.** Captions must never cover the face (eyes, nose, mouth, chin). The cover crop fills the canvas height, so the face's vertical position in the source is its position on the canvas. Detect faces in each clip (`detect_faces` over the clip range, or the face track), take the lowest face edge (90th percentile of `faceCenterY + faceHeight / 2`), and set the caption top edge to that value plus 6%, clamped to 70% to 80% of the canvas height, with `verticalAnchor: "top"` (`update_caption_style` position `y`), or run `place_captions_off_faces` and then confirm the result. Below 80% would hit the platform buttons. With no face track keep the preset position. This is what the free web tool does (`faceSafeCaptionTopPercent`).
+- **Check it.** For every Face Tracking clip, look at frames where the face is lowest or largest (leaning in, close-up) with `get_timeline_contact_sheet` or `view_current_frame`: the caption box must sit fully below the chin. A caption over the mouth or chin is a verification failure; move the captions down (within the limit) or shorten the page to fewer words so it fits.
 
 ### `fill_faces_split`
 

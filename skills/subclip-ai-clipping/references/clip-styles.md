@@ -35,7 +35,7 @@ Native media geometry uses canvas width = 1. A 1080 x 1920 canvas is `1 x 1.7778
 | Aura Fill | 9:16 | background `0, 0, 1, 1.7778` + foreground `0, 0.6076, 1, 0.5625` | Montserrat 800, 78 px, y 26% | y 70% | Montserrat 700, 46 px, y 91% |
 | Aura Fill | 1:1 | background `0, 0, 1, 1` + foreground `0, 0.155, 1, 0.5625` | Montserrat 800, 56 px, y 7.5% | y 80% | Montserrat 700, 32 px, y 95.5% |
 
-Captions are the Bold preset (`bold-clean`): 78 px on 9:16, 54 px with max width 92% on 1:1. Hook and CTA are plain white text with a soft black shadow (opacity 55 to 70, blur 12 to 20).
+Captions are the Bold preset (`bold-clean`): 78 px on 9:16, 54 px with max width 92% on 1:1. For Face Tracking the caption `y` in the table is only the starting point: captions move below the face (lowest face edge plus 6%, between 70% and 80%, top anchored), see the face no-caption zone in [selection-and-layout.md](selection-and-layout.md). Hook and CTA are plain white text with a soft black shadow (opacity 55 to 70, blur 12 to 20).
 
 ## Tool calls
 
