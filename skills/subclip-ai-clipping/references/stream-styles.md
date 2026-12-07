@@ -15,6 +15,16 @@ Choosing between them: if the clip's best second is a face (a scream, a laugh, a
 
 **No face cam in a clip.** If face detection inside a clip finds no face cam (no face, or a face in fewer than 20% of the sampled frames, which is a stray detection in the gameplay), do not crop gameplay as a fake face: use Blurred fill (Aura Fill, `fit_canvas` with the blurred background) for that clip and tell the creator ("No face cam found in this clip, using Blurred fill"). The web tool does this per clip; drawing the face cam box by hand brings the stream style back.
 
+## The face panel: whole face, centred, nothing else
+
+The face must be whole and centred in the face panel (band, bubble or corner) in every frame. Never show stream overlays (sub goals, alerts, chat, logos) or gameplay there: the face panel only shows pixels from inside the face cam box.
+
+- Crop around the face centre (from `detect_faces` samples inside the clip), not around the box centre. Without samples, assume the face sits at 45% from the top of the box, centred across.
+- Small cam: when the cam cannot fill the panel at the 2.5x cap, show the whole cam at that scale, centred on the face, over a blurred, darkened copy of the same cam crop (a second muted copy behind it, blur about 30 px, brightness about 0.55). Never zoom the crop out to show the frame around the cam. A shorter band comes first when that gives a clean fill.
+- Face near the edge of the cam box: never let the face centre come within 10% of a band or corner edge (30% for the bubble). Move the cam inside the panel instead and let the blurred copy fill the gap.
+- Verify per clip: run `detect_faces` on the face panel crop (and on the source frames) inside the clip, plus extra frames where the cam moves. Every face box must lie inside the shown crop with its centre in the middle 70% of the panel. If not, rebuild the cam box around the detected face (about 3x the face width, 2.6x its height, face at 45% from the top) and check again. No face in the panel at all: use Blurred fill for that clip.
+- A hand-drawn or preset cam box that does not hold the face: tell the creator ("The face is outside the face cam box, adjust it") instead of shipping it.
+
 ## Face size
 
 One setting, the face size `f`, from 0.20 to 0.50 (default 0.32), per clip:
@@ -57,7 +67,7 @@ Regions are rectangles in the SOURCE frame, normalized 0 to 1 (`x, y` = top-left
 
 - Face cam region: where the cam overlay sits in the source. On the web tool the creator picks a corner preset (default bottom left, 25% x 25% of the frame) or drags a box over a frame of the video. In the editor, find it with `detect_faces` and the frames themselves (below). Use the cam overlay's own rectangle, not just the face box: include the whole cam so the face is not cropped at the chin.
 - Gameplay region: the full frame by default. Narrow it only to drop chrome that adds nothing (stream alerts, a chat box, black bars) or to aim at the action. It may include the cam overlay; it is cropped by the panel's aspect anyway. For Face Top and Face Bottom the gameplay band is wider than tall, so a 16:9 source loses its sides: centre the gameplay region on the action (the car, the crosshair, the player), not on the frame centre.
-- Panel math: `sourceZoom` = how much larger than a plain cover fill the region must be to fill the panel (the renderer caps it at 5; past that more of the frame shows), and `focusX/focusY` places the region centre in the panel centre, like `object-position`. A cam that is 25% of the frame needs about `sourceZoom 2` to `4` depending on the panel.
+- Panel math: `sourceZoom` = how much larger than a plain cover fill the region must be to fill the panel, and `focusX/focusY` places the region centre in the panel centre, like `object-position`. A cam that is 25% of the frame needs about `sourceZoom 2` to `4` depending on the panel. The renderer caps `sourceZoom` at 5; for a smaller cam make the item larger than the panel and mask it back with `crop`, never let the zoom cap show the frame around the cam.
 
 ### The face cam can move: detect it per clip
 
@@ -96,6 +106,7 @@ There are no stream example videos on the CDN yet; build one clip and compare wi
 - One audible copy (the gameplay item). The face cam copy is muted.
 - Face region found from samples inside this clip, every 2 to 3 seconds; parts split where the cam moved.
 - No face cam found in a clip: that clip uses Blurred fill, and the creator is told.
-- The face is inside its panel on the first, middle and last frame of every part, never scaled up more than 2.5x.
+- The face is whole and centred (middle 70%) in its panel on the first, middle and last frame of every part and wherever the cam moves, never scaled up more than 2.5x; `detect_faces` on the panel crop confirms it.
+- No overlay, alert, sub goal or gameplay pixel in the face panel; a small cam sits on a blurred copy of itself.
 - The heading sits under a top face cam (or at 13.5%) for its 8 s and never covers the face or the captions.
 - Captions at 75% (or 6% above a bottom face cam), at most 4 words, and no page hangs through a quiet gap longer than 2 s.
