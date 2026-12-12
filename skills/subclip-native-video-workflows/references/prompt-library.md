@@ -14,7 +14,7 @@ The JSON block is also consumed by the Subclip web prompt library.
     "duration": "6 seconds",
     "format": "16:9",
     "layers": ["Motion Graphics", "Text", "Elements"],
-    "prompt": "Create a 6-second 16:9 canvas Subclip video. Use a deep navy canvas. From 0–1s, fade in a small Text layer label reading ARR at the top center. From 1–4s, use one Motion Graphics item for a large odometer-style count from $0 to $4.2M with a smooth ease-out. At 4s, add a Text layer line +312% YoY in green. Precompute about 60 deterministic paper-note shapes in the Motion item so they burst once from behind the number and settle by 5.5s. Keep the final frame gently alive with a subtle breathing scale. No narration. Verify frames near 0.5s, 4s, and 5.7s.",
+    "prompt": "Create a 6-second 16:9 canvas Subclip video. Use a near-black #111111 canvas. From 0–1s, fade in a small Text layer label reading ARR at the top center. From 1–4s, use one Motion Graphics item for a large odometer-style count from $0 to $4.2M with a smooth ease-out. At 4s, add a Text layer line +312% YoY in green. Precompute about 60 deterministic paper-note shapes in the Motion item so they burst once from behind the number and settle by 5.5s. Keep the final frame gently alive with a subtle breathing scale. No narration. Verify frames near 0.5s, 4s, and 5.7s.",
     "sourceLabel": "Adapted from HyperFrames stat count-up",
     "sourceUrl": "https://hyperframes.heygen.com/prompting/examples"
   },
@@ -256,7 +256,7 @@ The JSON block is also consumed by the Subclip web prompt library.
     "duration": "4 seconds",
     "format": "16:9",
     "layers": ["Motion Graphics", "Text", "Elements"],
-    "prompt": "Create a 4-second 16:9 canvas Subclip data scene from [MONTHLY DATA]. Use one Motion Graphics item on #1A1A2E to grow revenue bars sequentially, then draw a blue conversion-rate line behind them using inline SVG stroke animation. Include axis labels, supplied values, and one pulsing marker at the line tip. Add the title and data source as Text layer. Use smooth overlapping ease-outs and hold the completed chart for at least 0.8 seconds. Do not invent missing months or values.",
+    "prompt": "Create a 4-second 16:9 canvas Subclip data scene from [MONTHLY DATA]. Use one Motion Graphics item on #111111 to grow revenue bars sequentially, then draw a white conversion-rate line behind them using inline SVG stroke animation. Include axis labels, supplied values, and one pulsing marker at the line tip. Add the title and data source as Text layer. Use smooth overlapping ease-outs and hold the completed chart for at least 0.8 seconds. Do not invent missing months or values.",
     "sourceLabel": "Adapted from Remotion Prompt Showcase combined chart",
     "sourceUrl": "https://www.remotion.dev/prompts/bar-line-chart-combined"
   },

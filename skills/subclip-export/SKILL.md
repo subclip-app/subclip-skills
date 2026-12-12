@@ -1,6 +1,6 @@
 ---
 name: subclip-export
-description: Configure and run Subclip video or frame exports when container, codec, quality, alpha transparency, output location, or timeline range matters.
+description: Configure and run Subclip video or frame exports when container, codec, quality, alpha transparency, output location, timeline range, or rendering in Subclip cloud render matters.
 ---
 
 # Subclip export
@@ -27,6 +27,19 @@ Every render in Subclip goes through one queue: the creator's exports, yours, an
 - Do not start a second export of the same unchanged project. Call `list_render_queue` first: it lists what runs, what waits and the latest finished renders with their files.
 - `cancel_job` with the export's request ID cancels it: a queued render is removed, a running one is stopped and its partial file deleted.
 - If the app quits or restarts during a render, that render is reported as failed ("The app closed during this render") and a waiting one as canceled; export again.
+
+## Cloud render (when the account has it)
+
+`export_video` with `destination: "cloud"` renders on Subclip cloud render instead of this computer. It is only there when the user's account has it enabled (otherwise the tool answers with an error: use `"local"`). MP4 only, no transparency.
+
+- **When to suggest it** (suggest, never decide): long exports (over about 10 minutes of video), heavy projects (3D layers, WebGL, many HyperFrames layers), a slow or busy computer, a laptop on battery, or when the user wants to keep working while it renders. Short, light exports are fine locally.
+- **Always ask the user, never decide for them.** Every cloud export needs `sync` from the user: `just_export` (media uploaded for this render only, deleted 24 h after its last use), `sync_and_export` (the project is first pushed to their cloud sync, their shared project link, then rendered from there) or `use_synced` (only when the project is already synced and up to date: nothing big is uploaded). Sync is never automatic. Without `sync` the tool returns `requiresChoice: "sync"` with the options: ask, then call again.
+- **A cloud render of this project already running**: the tool returns `requiresChoice: "running_job"` (with `sameAsRequested` when it is the same saved version and settings). Ask the user: keep it running and start another (`whenRunning: "keep"`), cancel it and start the new one (`"replace"`), or don't start (`"cancel"`).
+- **A finished render with the same settings less than 7 days old**: `requiresChoice: "existing_render"`. Ask: use the existing file (`whenFinished: "use"`, no new credits) or render again (`"new"`).
+- **Credits**: tell the user that credits are reserved when the render starts; a finished render is charged its actual cost; a render the user cancels is charged the compute it used until the cancel (Cloudflare cost so far, at most the reservation, nothing if it had not started rendering) and the rest is released; a render that fails (or that the app gives up before it starts) is never charged. Choosing "cancel it and start the new one" (`whenRunning: "replace"`) is a cancel too. `tier` sets speed and price (`saver`, `economy`, `standard` default, `fast`; default: the tier the user last exported with). Quality `2k` = 1440p, `4k` = 2160p.
+- **Follow it** with `get_export_status` and the returned `cr-...` id (every 15 to 30 seconds is enough): `phase` (uploading, copying, queued, preparing, rendering, stitching, downloading, ready, failed, cancelled, expired), `percent`, `etaSeconds`, `credits` (reserved, charged, released), `link`, `outputExpiresAt`. It runs in the cloud and survives the app closing; the file is downloaded and checked (SHA-256) into the export folder. `cancel_job` with the same id cancels it: the compute used so far is charged and the rest released (`credits.usedSoFar` in the status is the current estimate; say it to the user before canceling).
+- **Kept 7 days**: the output and its download link (works on any device where the user is signed in) are kept 7 days after the render finished, then deleted.
+- Fonts: the cloud has a fixed font set; for a cloud render prefer the families listed in `subclip-taste`, "Fonts for cloud renders and long videos".
 
 ## Missing Remotion elements
 

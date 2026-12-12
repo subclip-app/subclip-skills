@@ -1,11 +1,13 @@
 ---
 name: subclip-story-edit
-description: The main skill when the creator asks for a video or an edit and gives no creative direction. Build the story before cutting, for any format (raw footage, podcast, vlog, SaaS demo, explainer, motion graphics, film, song): understand what you have, theme, overall story, script and storyboard, hook, confirm with the creator or score versions yourself, then edit. One flow from start to end with a hook, an introduction, value in beats, an open curiosity loop at every transition and the biggest payoff or twist last. Also covers watching every clip, logging takes (last take wins, false starts out), the paper edit with timecodes, best takes, dead air and filler, B-roll only where it serves a line, and the handover to pacing, sound mix and self-critique.
+description: "The main skill when the creator asks for a video or an edit and gives no creative direction. Build the story before cutting, for any format (raw footage, podcast, vlog, SaaS demo, explainer, motion graphics, film, song): understand what you have, theme, overall story, script and storyboard, hook, confirm with the creator or score versions yourself, then edit. One flow from start to end with a hook, an introduction, value in beats, an open curiosity loop at every transition and the biggest payoff or twist last. Also covers watching every clip, logging takes (last take wins, false starts out), the paper edit with timecodes, best takes, dead air and filler, B-roll only where it serves a line, and the handover to pacing, sound mix and self-critique."
 ---
 
 # Subclip Story Edit
 
 Most of an editor's time goes into watching footage, choosing the good parts and finding the order. Do that work on paper first. Cutting before there is a plan produces a tidy timeline with no story.
+
+For a long talk or podcast cut down to a 5 to 15 minute summary, follow "Story first" here, then the recipe in `subclip-summary-edit` (chapters, proof graphics, visual changes every 3 to 6 s, stutter cleanup, long-form captions).
 
 Tools for the cutting itself are in `subclip-rough-cut` (dead air, fillers), `subclip-timeline-story` (splits, order, lanes) and `subclip-text-captions` (script cuts).
 
@@ -44,6 +46,7 @@ A known shorthand for talking videos is Ali Abdaal's HIVES: hook, intro, value, 
    - Show the creator the theme, the overall story and the storyboard, short enough to read in a minute. When there is more than one good story, show two or three versions with your recommendation first, and let them pick or change segments.
    - If the creator says "you decide", or cannot be asked: score each version from 1 to 10 on hook strength, clarity of the through-line, open loops at every transition, size of the final payoff, and whether the material you have can actually show it. State the scores, take the best, and go.
    - Save the chosen theme, story and storyboard in the director brief (`update_project_director_brief`). Later steps and other agents work from it.
+   - Write `video-summary.md` (`update_video_summary`; read it with `get_video_summary`) from the storyboard: About, Audience and goal, Sources, Structure (each beat with planned start-end and why it is there), Open issues. Refresh it with real times once the cut exists.
 7. **Edit to the storyboard.** Sections 3 to 5 below, then the other editing skills: `subclip-pacing`, `subclip-sound-mix`, captions, graphics, `subclip-taste`.
 8. **Critique against the storyboard**, not only against the rubric (`subclip-self-critique`, "Story cards").
 
@@ -109,7 +112,7 @@ One question, two or three concrete options, your recommendation first. If the c
 ## 5. Cut
 
 1. Build the order in one compact lane (`place_editor_asset`, `trim_media_item` for in and out, `split_timeline_item`, `delete_timeline_item`). Work from the paper edit, top to bottom.
-2. Spoken video: cut by words with `cut_script_words`, and `propose_script_cleanup` then `apply_script_cleanup` for fillers and long pauses. Every cut quotes the transcript: no quote, no cut.
+2. Spoken video: cut by words with `cut_script_words`, and `propose_script_cleanup` then `apply_script_cleanup` for fillers, stutters and restarts (`repeats`: a cut-off word or a word or phrase said twice in a row; the last complete take stays) and long pauses. Review the list (keep emphasis like "very, very"), then listen around each cut. Every cut quotes the transcript: no quote, no cut.
 3. Tighten pauses to the targets in `subclip-pacing`. Keep the pause before a number, a reveal or a punchline.
 4. Read the cut transcript start to end again (`get_script`). Look at both sides of each join (`get_timeline_contact_sheet` with `times` either side).
 5. `set_project_duration` to the end of the content. No blank tail.

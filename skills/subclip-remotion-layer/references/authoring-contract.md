@@ -10,7 +10,7 @@ import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 
 type Props = {
   title?: string;
-  accent?: string;
+  ink?: string;
   layerDurationInFrames?: number;
   layerWidth?: number;
   layerHeight?: number;
@@ -19,7 +19,7 @@ type Props = {
 
 export default function MetricCard({
   title = 'Launch',
-  accent = '#26c9d5',
+  ink = '#111111',
   layerDurationInFrames = 150,
 }: Props) {
   const frame = useCurrentFrame();
@@ -29,7 +29,7 @@ export default function MetricCard({
     extrapolateRight: 'clamp',
   });
   return <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity}}>
-    <div style={{padding: '36px 52px', borderRadius: 28, color: 'white', backgroundColor: accent, fontSize: 72}}>{title}</div>
+    <div style={{padding: '14px 29px', borderRadius: 22, color: ink, backgroundColor: '#FFFFFF', fontSize: 72, whiteSpace: 'nowrap'}}>{title}</div>
   </AbsoluteFill>;
 }
 ```

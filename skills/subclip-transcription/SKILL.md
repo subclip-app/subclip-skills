@@ -13,7 +13,7 @@ Work down the list and stop at the first line that applies.
 
 | # | If | Then |
 | --- | --- | --- |
-| 1 | The video came from a link (YouTube and similar) and `fetch_linked_media` returned `transcript`, or the creator's file has captions beside it (`.srt`, `.vtt`, `.json3`) | Use those words. Read the file to understand, summarise or pick segments; for on-screen captions pass the cues to `import_caption_cues_for_media_item` on each trimmed item. Do not transcribe. |
+| 1 | The video came from a link (YouTube and similar) and `fetch_linked_media` returned `transcript`, or the creator's file has captions beside it (`.srt`, `.vtt`, `.json3`) | Use those words. Read the file to understand, summarise or pick segments; for on-screen captions call `import_caption_file_for_media_items` once with the captions file `path` (all clips of that source; `.json3`, `.vtt`, `.srt`), or pass cues to `import_caption_cues_for_media_item` for one item. Do not transcribe. |
 | 2 | The project already has captions or a saved reference transcript for the exact source and trim (`list_reference_transcripts`, `get_reference_transcript`) | Use it. Do not transcribe again. |
 | 3 | The creator named a mode ("local", "offline", "on this computer", "no cloud", or "cloud") | Use that mode. Do not switch without asking. |
 | 4 | What has to be transcribed is up to about 10 minutes of audio | `mode: "local"`. It is free, needs no sign-in and no confirmation. |

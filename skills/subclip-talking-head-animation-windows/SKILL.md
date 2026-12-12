@@ -41,6 +41,12 @@ Read these before you start:
 11. **Optional: comparison video.** When the user wants to see what was covered (a review, a demo, a before and after), build a separate vertical project: the original on top with a tag per window ("will be covered: reading chat") and "camera look, kept" on face time, the edit below with the same cards, a thin timeline bar with the windows and a moving playhead between them, the audio once. Recipe in tool-map.md, section 8.
 12. Record the work: `update_project_director_brief` and `write_session_summary` with the windows and the verification result.
 
+## Cuts, zooms and framing around the windows
+
+- Keep the talking head full frame between windows; do not shrink it into an inset on a background to make room for text.
+- Where the face shot continues across a cut (a split of one take, a jump cut), never change the zoom instantly: ease it over 0.4 to 0.8 s with `smooth_cut_zooms` (or `add_media_keyframe` easing `ease-in-out-cubic` / `spring`), subtle 1.0 to 1.08 to 1.15x, landing between words. Instant reframes only at a scene change.
+- Smooth the sound at every join with `smooth_dialogue_cuts`, then run `check_cuts_and_zooms` (`subclip-cut-verifier`) until clean.
+
 ## Output
 
 `windows.json`, in seconds:

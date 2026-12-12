@@ -12,7 +12,7 @@ Drop-in animation patterns. Snippets show mechanism only, inside a standard scen
 Requires GSAP's TextPlugin alongside the core script:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/TextPlugin.min.js"></script>
 <script>
   gsap.registerPlugin(TextPlugin);
 </script>

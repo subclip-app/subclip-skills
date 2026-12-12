@@ -50,7 +50,7 @@ Rules for writing it:
 
 ## 5. Apply it
 
-For every new project of this creator:
+For every new project of this creator (a profile the creator made or asked for; never add creator-style presets on your own):
 
 1. Put it in that workspace (`create_project` with `workspaceId`, or `move_projects_to_workspace` if they ask).
 2. Read the workspace first: `get_project_director_brief` returns the workspace files. Read `STYLE.md`, `SCRIPT_VOICE.md`, the Dos and Don'ts and `STYLE_STATS.md` before planning.
@@ -58,11 +58,11 @@ For every new project of this creator:
    - cuts per minute and shot length: `get_pacing_analysis` within about 15 percent of the profile;
    - hook: first speech, first cut and first text at the profile's timings;
    - music gap: `get_audio_analysis` `speech.segments[].gapDb` within 2 dB of the profile, never masking the voice;
-   - captions: same position, size, words per page and emphasis (`subclip-dynamic-captions`);
+   - captions: same position, size, words per page and emphasis (`subclip-dynamic-captions`); set that position as the project caption style and run `place_captions_off_faces` with `home: "project"`;
    - text and scripts you write: in the voice of `SCRIPT_VOICE.md`.
    If those tools are not available in this app version, compare with `analyze_timeline` and `get_audio_timeline_sheet`.
 4. Use the workspace assets (logo, avatar) and templates (`@handles`) where the profile says the creator uses them.
-5. Where the profile and `subclip-pacing`, `subclip-sound-mix` or `subclip-taste` differ, the profile wins on style, and the safety floors still hold: speech is never masked, true peak stays at or under -1 dBTP, text stays readable.
+5. Where the profile and `subclip-pacing`, `subclip-sound-mix` or `subclip-taste` differ, the profile wins on style, and the safety floors still hold: speech is never masked, true peak stays at or under -1 dBTP, text stays readable, nothing sits on a face, no text overlaps other text, everything stays inside title-safe.
 6. In `subclip-self-critique`, judge `taste`, `pacing` and `captions` against the profile, not against generic targets.
 
 ## 6. Keep it current

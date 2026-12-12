@@ -12,7 +12,7 @@
 - `one-word` / `composite-one-word`: deliberate one-word-at-a-time treatment only when requested or clearly appropriate for a very short, forceful clip.
 - `justified`: calmer long-form excerpts with meaningful 6–7 word pages; do not isolate hook words. The desktop/web completeness gate has a hard maximum of 7 even though an older prompt described a looser 6–10 target.
 
-An explicit creator selection wins. Keep an existing saved preset when the request is only to improve priorities or grouping.
+An explicit creator selection wins. Keep an existing saved preset when the request is only to improve priorities or grouping. Whatever the preset, placement follows the house default unless the creator chose otherwise: bottom-centre, small, one short line, any box hugging the text, cleared off faces by shrinking and reframing (`place_captions_off_faces`), never moved to the top, a side or a corner on your own. Without a preset request, prefer a medium weight (500 to 600) over black or heavy.
 
 ## Priority tiers
 
