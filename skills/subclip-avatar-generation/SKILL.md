@@ -22,6 +22,6 @@ Follow `$subclip-ai-generation` for quota, credits, async completion, history, i
 
 ## Models and credits
 
-Call `list_ai_models` with `kind: avatar` and choose an available model. Pruna AI P-Video Avatar is the default and most affordable; HeyGen Avatar IV, Kling Avatar v2 and OmniHuman 1.5 animate a portrait with speech; Kling Lip Sync needs an existing video plus audio. Read [model selection and pricing](references/model-selection.md). A script's credits are the voiceover plus the video at the voiceover's length; the server reserves a padded estimate and settles at the real length.
+Call `list_ai_models` with `kind: avatar` and choose an available model. Pruna AI P-Video Avatar is the default and most affordable; VEED Fabric, OmniHuman 2, Kling Avatar 2.0 Pro, InfiniteTalk, HappyWan avatars and HeyGen Avatar IV / Avatar 6 / 6 Turbo animate a portrait with speech; sync. Lipsync 2 / 2 Pro / 3, VEED Lipsync and Kling Lip Sync need an existing video plus audio. Read [model selection and pricing](references/model-selection.md). A script's credits are the voiceover plus the video at the voiceover's length; the server reserves a padded estimate and settles at the real length.
 
 Avatar creation is asynchronous. After the operation is accepted, preserve its operation ID and end the turn without polling. Import the completed result as a normal MediaPanel video.
