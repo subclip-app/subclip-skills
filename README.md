@@ -1,5 +1,7 @@
 # Subclip agent skills
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/subclip-app-subclip-skills-tafhzs?v=a1641d0cf53369d2d6625736783139bf)](https://m8ven.ai/mcp/subclip-app-subclip-skills-tafhzs?s=readme)
+
 Skills that teach AI agents (Claude Code, Codex, Cursor and others) how to drive the
 [Subclip AI Video Editor](https://subclip.app/desktop/ai-video-editor): editing, the recorder, captions,
 generation, export and publishing.
