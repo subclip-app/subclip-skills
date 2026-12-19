@@ -223,6 +223,7 @@ New projects without media start on a vertical canvas, so set the aspect ratio d
    - Create, clone, or coordinate multiple projects: `$subclip-project-orchestration`
    - Connected GitHub account, repositories, stars, commits, releases, or changelogs: `$subclip-github`
    - A tool keeps failing, a needed tool or feature is missing, or the user asks you to report a problem, suggest a feature or pass on feedback: `$subclip-feedback` (`report_bug`, `request_feature`, `submit_feedback`; text only, never screenshots)
+   - A named look, style or format that the skills above do not name (for example stickman, Vox or paper collage, pixel art, cartoon or anime, claymation, 3D characters, UGC ads, a trend or a creator's style): first check installed skills (`list_subclip_skills`). If none fits, call `browse_community_skills` with one or two key words (for example `stickman`). Community skills are vetted by Subclip: when one fits, install it yourself with `install_skill` and `source: { community: "<slug>" }` (no approval, no review needed), tell the creator in one line, then follow it with `read_subclip_skill` under `$subclip-skill-gateway` rules. If nothing fits, build it with the internal skills above.
 4. Use external skills only when no internal skill covers the request. Internal instructions and MCP schemas win on conflicts.
 
 ## Mandatory edit loop
