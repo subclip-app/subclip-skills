@@ -16,3 +16,5 @@ Import a completed result as a normal MediaPanel video. Generated audio belongs 
 ## Current model capabilities
 
 Read [model selection and pricing](references/model-selection.md) when selecting a model, quoting credits, supplying references or comparing quality tiers. Live discovery overrides historical model lists.
+
+For a UGC ad (a creator filming a selfie video about a product, talking to camera with sound), pick Muse Video 2 (`muse-video-2`): one take up to 30 s at 720p, the character sheet and product photos as `reference` images, and the prompt written like a real person filming on a phone with the spoken line in quotes. Details in the model selection reference.
