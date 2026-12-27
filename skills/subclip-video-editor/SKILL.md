@@ -273,6 +273,18 @@ Social publishing requires a separate, exact confirmation even if the user previ
 The named publisher is pre-authorized after its typed `confirmed: true` check. When `publish_video_to_social` returns `triggered: true` or `state: "queued"`, treat that result only as accepted—not as published—store its request ID, and end the turn. Subclip completes the agent run only after its durable publication record reaches a terminal state; an immediate post is successful only after the backend status and external platform ID/URL are verified. Report that proof when supplied by the terminal callback. Never report an approval-policy failure after a successful queued result. A policy failure may be reported only when it appears in the tool's actual error result.
 
 Read [references/tool-map.md](references/tool-map.md) when choosing tools or serialized paths.
+## Live preview beside the chat
+
+- When the user says "open it", "show me" or "preview it", call `open_live_preview` and open the returned `url` in your own built-in browser pane (Claude Desktop: `preview_start` with `url`; Codex: its in-app browser). Do not use desktop control or the shell for this. Without a built-in browser, give the user the link.
+- Open it once. The page cannot change the project and updates by itself after every edit, so do not reload or reopen it.
+- It is for the user to watch. Keep checking your own work with the frame tools below.
+
+The user can mark things on that page: draw, box an area, pin a comment, or pick timeline clips and say what should change.
+
+- Fetch the marks with `get_preview_edits` when a tool result says marks are waiting, when the user says they marked something ("check my marks"), and before you finish an edit. Each mark comes with its note, time, coordinates and a picture.
+- Treat each mark as a request from the user. Make the smallest change that does what the note asks, check the frame, then call `report_video_edit` with its number, `done` or `declined`, and one sentence. The page shows your answer on the mark, and the user can follow up there.
+- To react at once, run the `waitCommand` from `open_live_preview` as a background command (Claude Code: Bash with `run_in_background`). When it ends, call `get_preview_edits` and start it again.
+
 ## Exact frame inspection
 
 - `view_current_frame` can render any exact `timeSeconds` without relying on the visible playhead.
