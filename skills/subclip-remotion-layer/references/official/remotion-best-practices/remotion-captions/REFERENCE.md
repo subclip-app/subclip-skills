@@ -41,4 +41,4 @@ To import captions from a .srt file, load the [import-srt-captions.md](import-sr
 
 After you're done, load this skill: [Remotion Best Practices](../SKILL.md)
 
-If not alreay done, open the Remotion Studio, unless instructed otherwise.
+Do not open Remotion Studio for a Subclip project. To show the user the result, call `open_live_preview`.
