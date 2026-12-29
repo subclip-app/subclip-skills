@@ -9,6 +9,8 @@ Use Subclip's typed runtime-layer MCP tools. A Remotion layer is one default-exp
 
 This skill adapts Remotion best practices to Subclip's embedded component boundary. It takes precedence over external Remotion project scaffolding, package installation, Studio, Player setup, renderer, cloud, Lambda, and filesystem instructions while editing inside Subclip.
 
+When the user asks for a preview, or wants to see the video before it is rendered, call `open_live_preview` and open the Subclip page it returns. Do not start Remotion Studio, `npm run dev` or a web server of your own for a Subclip project (see "Live preview beside the chat" in `subclip-video-editor`).
+
 ## Layer source stays in Subclip
 
 Layer source you read or write here is part of the Subclip project and Subclip's software (Terms of Service 5.2, 6.2). Edit it with the runtime-layer tools for this project; do not copy, port or publish existing layer sources or Subclip templates for use outside Subclip, and do not render the project outside Subclip to export it (use `export_video`). Prototype and iterate inside the layer as much as you like, and verify with Subclip's contact sheets, frames or a segment export.
