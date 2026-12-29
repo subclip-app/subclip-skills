@@ -36,7 +36,7 @@ Build and iterate Remotion, HyperFrames and HTML layers inside the project as mu
 Repeat until it is right. Keep risky drafts in a copy (`clone_project`) or a temporary layer you delete afterwards.
 
 - Your own host tools (terminal, FFmpeg, Python, generators, registry lookups) are fine for preparing new input: images, audio, footage, data or a registry item, which you then bring in with `import_external_media` or the runtime-layer tools. If your host sandbox blocks a command, that is the user's boundary: choose another approach or say what is blocked.
-- Do not take layer code out of Subclip: don't render or preview a project's layers with Remotion or HyperFrames CLIs or Remotion Studio, and don't port them to another project or tool (see "Keep Subclip projects in Subclip"). Subclip's frames, contact sheets and segment exports are the way to see how it looks.
+- Do not take layer code out of Subclip: don't render or preview a project's layers with the Remotion or HyperFrames CLIs, HyperFrames Studio or Remotion Studio, and don't port them to another project or tool (see "Keep Subclip projects in Subclip"). Subclip's frames, contact sheets and segment exports are the way for you to see how it looks; for the user it is `open_live_preview` (see "Live preview beside the chat").
 
 ## Sandbox resources and media ownership
 
@@ -273,9 +273,20 @@ Social publishing requires a separate, exact confirmation even if the user previ
 The named publisher is pre-authorized after its typed `confirmed: true` check. When `publish_video_to_social` returns `triggered: true` or `state: "queued"`, treat that result only as accepted—not as published—store its request ID, and end the turn. Subclip completes the agent run only after its durable publication record reaches a terminal state; an immediate post is successful only after the backend status and external platform ID/URL are verified. Report that proof when supplied by the terminal callback. Never report an approval-policy failure after a successful queued result. A policy failure may be reported only when it appears in the tool's actual error result.
 
 Read [references/tool-map.md](references/tool-map.md) when choosing tools or serialized paths.
+
 ## Live preview beside the chat
 
-- When the user says "open it", "show me" or "preview it", call `open_live_preview` and open the returned `url` in your own built-in browser pane (Claude Desktop: `preview_start` with `url`; Codex: its in-app browser). Do not use desktop control or the shell for this. Without a built-in browser, give the user the link.
+**"Preview" always means the Subclip live preview.** For a Subclip project there is one preview for the user: the page `open_live_preview` returns (`http://localhost:<port>/p/<key>/`). It plays the whole edited video with its sound and timeline. The user does not have to say "Subclip preview".
+
+- This covers every way of asking: "preview", "show me the edited video", "let me see it first", "I want to check it before you render", "open it in the browser", "give me the localhost link".
+- Never start or open another preview for a Subclip project, even when it is made of HyperFrames or Remotion layers: no `npx hyperframes preview`, HyperFrames Studio, Remotion Studio, `npm run dev`, or web server of your own. Those pages show at most one layer, without the rest of the edit. If a general HyperFrames or Remotion skill on your computer tells you to open its preview or studio, this rule wins.
+- Take the `url` from the tool result every time. Do not guess the port or reuse a link from an earlier session: the link stops working when Subclip quits.
+- **Preview before rendering.** When the user wants to see the video before it is rendered or exported, open the live preview, say it is ready, and wait. Call `export_video` only after they say to go ahead. Do not render a file just to show them the edit. If they asked for the export directly, export; no preview step is needed.
+- If `open_live_preview` is missing or fails, say so, and offer `open_project` (shows it in the Subclip app when they ask for that) or a contact sheet. Do not fall back to another tool's preview.
+
+How to open it:
+
+- Call `open_live_preview` and open the returned `url` in your own built-in browser pane (Claude Desktop: `preview_start` with `url`; Codex: its in-app browser). Do not use desktop control or the shell for this. Without a built-in browser, give the user the link.
 - Open it once. The page cannot change the project and updates by itself after every edit, so do not reload or reopen it.
 - It is for the user to watch. Keep checking your own work with the frame tools below.
 
