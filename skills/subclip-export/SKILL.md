@@ -15,7 +15,7 @@ A project edited in Subclip is exported with Subclip (`export_video`); do not re
 
 1. Call `get_export_configuration` when the user has not explicitly chosen a format or when transparency matters.
 2. Confirm that the saved project and requested timeline range are valid.
-3. Call `export_video` only after the user explicitly asks to export.
+3. Call `export_video` only after the user explicitly asks to export. If they want to see the video first ("show me before you render"), call `open_live_preview`, open the page it returns, and wait for their go-ahead. Never use a HyperFrames or Remotion preview for this.
 4. Use the request ID with `get_export_status` when the client is not automatically resumed.
 
 ## One shared render queue
