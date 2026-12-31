@@ -147,6 +147,7 @@ Use the dependency already provided by Subclip. If the import is unavailable, ch
 - `set_media_source_focus`: move source pixels within a cover crop without moving its container
 - `set_media_layer_order`: move media between the normal, above-motion, above-text, and above-captions planes, then order overlays relative to peers in that plane
 - `add_media_keyframe`: add motion or visual effects at any point inside an already-isolated timeline item; do not use it to create a temporary split layout on a full-duration source. `easing` (into the point): linear, ease-in, ease-out, ease-in-out, ease-in-out-sine, ease-in-out-cubic, ease-out-cubic, ease-out-quint, spring (soft settle), spring-smooth (no overshoot); talking-head zooms ease 0.4 to 0.8 s
+- `delete_media_keyframe`: remove one media keyframe by `keyframeId`, `timeSeconds` (project time) or `index` (time order), or pass `properties` (for example `["position","size"]`) to take only those off it. After `split_timeline_item` both halves hold copies of every keyframe (project time), so delete on the half you mean.
 - `update_editor_state`: batch changes to project or editor state
 - `set_project_data`: one guarded path update
 - `update_project_director_brief`: update original content, requirements, completed work, decisions, and pending verification after a coherent edit; Subclip appends live technical state
