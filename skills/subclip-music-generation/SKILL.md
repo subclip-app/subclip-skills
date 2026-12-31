@@ -9,7 +9,7 @@ Use Subclip MCP `generate_music`; outputs live under **Audio**, not a separate c
 
 ## Model preference
 
-Default to **Google Lyria 3 Pro** (`modelId: "lyria-3-pro"`) for all music and song generation. Switch to another music model only when the user explicitly requests that model or asks to switch. Do not switch automatically for duration, output format, cost, lyrics, or after a failure. If Lyria cannot meet a requirement or is unavailable, explain the limitation and ask which model the user wants before generating with another model.
+Default to **Google Lyria 3 Pro** (`modelId: "lyria-3-pro"`) for all music and song generation. Switch to another music model only when the user explicitly requests that model or asks to switch. Do not switch automatically for duration, output format, cost, lyrics, or after a failure. If Lyria cannot meet a requirement or is unavailable, explain the limitation and ask which model the user wants before generating with another model. **Google Lyria 4** (`modelId: "lyria-4"`) is the newest Lyria: full songs sung from the user's own lyrics (section tags such as `[Verse]` and `[Chorus]` in `settings.lyrics`), up to about 5 minutes in 48 kHz stereo, optional seed, no image references and no format controls. Use it when the user asks for Lyria 4 or the latest Lyria, and offer it when they want a full song from their own lyrics.
 
 Sound effects are not music: for a whoosh, hit, UI sound, foley or ambience use **ElevenLabs Sound Effects** (`elevenlabs-sound-effects`) as described in [Sound effects](#sound-effects), not Lyria.
 
