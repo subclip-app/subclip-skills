@@ -5,7 +5,7 @@ description: Generate persistent cloud images with Subclip AI from text and supp
 
 # Subclip Image Generation
 
-Subclip cloud image generation is optional and uses AI credits. First check the creator's own generators: when the Codex CLI or Grok CLI is signed in and working here, ask once (unless the creator already chose) whether to use it without Subclip credits, then bring the picture in with `import_external_media`. See [creator CLI generators](../subclip-ai-generation/references/creator-cli-generators.md). Use this skill when the creator chooses Subclip, when no CLI works, or when its models fit best.
+Subclip cloud image generation is optional and uses AI credits. First check the creator's own generators: when the Codex CLI or Grok CLI is signed in and working here, ask before each new image task (unless the creator named a generator in this request or set one in the brief) whether to use it, Subclip's models, or another connected tool, and say whether Codex bills a ChatGPT plan or an OpenAI API key; then bring the picture in with `import_external_media`. See [creator CLI generators](../subclip-ai-generation/references/creator-cli-generators.md). Use this skill when the creator chooses Subclip, when no CLI works, or when its models fit best.
 
 Follow `$subclip-ai-generation` for quota, credits, async completion, history, and deletion.
 
