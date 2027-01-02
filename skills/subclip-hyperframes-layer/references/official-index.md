@@ -62,11 +62,11 @@ Added from the upstream `hyperframes` skill (commit 5073100, 2026-11-11). Only t
 
 ## Reverse any video
 
-Added from the HyperFrames app's vendored `reverse-any-video` skill (release 0.9.23, commit `7ad2be96a`, vendored 2026-11-08). Bundled under `references/official/reverse-any-video/`: `SKILL.md` is the entry point, and `references/` holds `start.md`, `animated.md`, `people.md` and `match.md`. Each file begins with a Subclip override note. The CLI, cloud render, HeyGen re-shoot, plugin, Pro-plan and credit steps do not run in Subclip; the note maps them to Subclip tools.
+Added from the HyperFrames app's vendored `reverse-any-video` skill (release 0.9.23, commit `7ad2be96a`, vendored 2026-11-08). Bundled under `references/official/reverse-any-video/`: `REFERENCE.md` is the entry point, and `references/` holds `start.md`, `animated.md`, `people.md` and `match.md`. Each file begins with a Subclip override note. The CLI, cloud render, HeyGen re-shoot, plugin, Pro-plan and credit steps do not run in Subclip; the note maps them to Subclip tools.
 
 | Need | Resource |
 | --- | --- |
-| Reverse a video (entry point) | `references/official/reverse-any-video/SKILL.md` |
+| Reverse a video (entry point) | `references/official/reverse-any-video/REFERENCE.md` |
 | Opening and handover | `references/official/reverse-any-video/references/start.md` |
 | Painted or 3D animated films | `references/official/reverse-any-video/references/animated.md` |
 | Re-shooting people (HeyGen steps replaced by a sub-asset cut unless the person approves) | `references/official/reverse-any-video/references/people.md` |
